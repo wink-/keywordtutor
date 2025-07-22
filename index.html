@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Keywords Master - Learn & Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Programming Keywords Master</h1>
+            <p>Master keywords from 7 programming languages on the go!</p>
+        </header>
+
+        <nav class="language-selector">
+            <button class="lang-btn active" data-lang="python">Python</button>
+            <button class="lang-btn" data-lang="javascript">JavaScript</button>
+            <button class="lang-btn" data-lang="typescript">TypeScript</button>
+            <button class="lang-btn" data-lang="golang">Go</button>
+            <button class="lang-btn" data-lang="php">PHP</button>
+            <button class="lang-btn" data-lang="css">CSS</button>
+            <button class="lang-btn" data-lang="html">HTML</button>
+        </nav>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="learn">📚 Learn Mode</button>
+            <button class="mode-btn" data-mode="quiz">🧠 Quiz Mode</button>
+            <button class="mode-btn" data-mode="flashcard">🃏 Flashcard Mode</button>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Current Language:</span>
+                <span class="stat-value" id="current-lang">Python</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Keywords:</span>
+                <span class="stat-value" id="keyword-count">35</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Quiz Score:</span>
+                <span class="stat-value" id="quiz-score">0/0</span>
+            </div>
+        </div>
+
+        <!-- Learn Mode -->
+        <div class="content-section" id="learn-mode">
+            <div class="search-bar">
+                <input type="text" id="keyword-search" placeholder="Search keywords...">
+            </div>
+            <div class="keywords-grid" id="keywords-container">
+                <!-- Keywords will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Quiz Mode -->
+        <div class="content-section hidden" id="quiz-mode">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3>Quiz: <span id="quiz-lang">Python</span> Keywords</h3>
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <span id="quiz-progress-text">Question 1 of 10</span>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <h4 id="question-text">What does this keyword do?</h4>
+                    <div class="keyword-display" id="quiz-keyword">def</div>
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+                    <div class="quiz-feedback hidden" id="quiz-feedback">
+                        <p id="feedback-text"></p>
+                        <button class="btn btn-primary" id="next-question">Next Question</button>
+                    </div>
+                </div>
+                <div class="quiz-controls">
+                    <button class="btn btn-secondary" id="start-quiz">Start Quiz</button>
+                    <button class="btn btn-secondary" id="restart-quiz">Restart Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flashcard Mode -->
+        <div class="content-section hidden" id="flashcard-mode">
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-front">
+                        <div class="flashcard-keyword" id="flashcard-keyword">def</div>
+                        <p class="flashcard-hint">Click to reveal meaning</p>
+                    </div>
+                    <div class="flashcard-back hidden">
+                        <div class="flashcard-meaning" id="flashcard-meaning">
+                            Defines a function in Python
+                        </div>
+                        <div class="flashcard-example" id="flashcard-example">
+                            <code>def my_function():<br>&nbsp;&nbsp;&nbsp;&nbsp;return "Hello"</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-controls">
+                    <button class="btn btn-secondary" id="prev-card">← Previous</button>
+                    <span id="card-counter">1 / 35</span>
+                    <button class="btn btn-secondary" id="next-card">Next →</button>
+                </div>
+                <div class="flashcard-actions">
+                    <button class="btn btn-success" id="know-card">I Know This</button>
+                    <button class="btn btn-warning" id="review-card">Need Review</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keyword Detail Modal -->
+        <div class="modal hidden" id="keyword-modal">
+            <div class="modal-content">
+                <span class="close" id="close-modal">&times;</span>
+                <h3 id="modal-keyword">Keyword</h3>
+                <p id="modal-description">Description</p>
+                <div class="modal-example">
+                    <h4>Example:</h4>
+                    <pre><code id="modal-example">Code example</code></pre>
+                </div>
+                <div class="modal-category">
+                    <strong>Category:</strong> <span id="modal-category">Control Flow</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="keywords-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
