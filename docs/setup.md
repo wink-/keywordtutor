@@ -11,6 +11,7 @@ timestamp: 2026-07-06T00:00:00Z
 ## Requirements
 
 - A modern web browser.
+- Optional: Node.js for JavaScript syntax checks with `node --check`.
 - Optional: any static file server for local preview.
 
 ## Run Locally
@@ -23,7 +24,9 @@ Open `index.html` directly in a browser, or serve the directory with a static fi
 - Lightweight checks available without dependencies:
 
 ```bash
-git status --short --branch
+node --check app.js
+node --check keywords-data.js
+git diff --check
 ```
 
 Manual validation should confirm that each learning mode renders and language switching uses the expected keyword data.

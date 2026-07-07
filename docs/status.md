@@ -6,9 +6,7 @@ tags: [status, roadmap]
 timestamp: 2026-07-06T00:00:00Z
 ---
 
-# Status
-
-## Current Phase
+# Status: Documentation Refinement
 
 Static app bootstrap with core files present.
 
@@ -23,8 +21,19 @@ Static app bootstrap with core files present.
 
 - Preview the app in a browser and verify all modes with real keyword data.
 - Add automated smoke checks only if a lightweight static-site test approach is introduced.
-- Decide whether to add a README for end-user discoverability.
+- Reconcile or remove stale `CLAUDE.md` guidance that still describes implemented files as missing.
 
-## Blockers
+## Blockers/Risks
 
 - No automated validation command is defined by the repo.
+- Browser behavior still needs manual validation because syntax checks do not exercise DOM interactions.
+
+## Last Worked On
+
+- 2026-07-07: Added README and refined OKF docs after inspecting the static app files.
+
+## Suggested First Command
+
+```bash
+node --check app.js
+```
